@@ -1029,3 +1029,91 @@ button {
   font-size: 19px;
   line-height: 1.6;
 }
+
+/* ---------- index as thumbnails: three to a row, every work in the same frame ---------- */
+.index ol,
+.index ol {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 20px;
+  border-top: 0;
+}
+@media (min-width: 720px) {
+  .index ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px 32px;
+  }
+}
+@media (max-width: 480px) {
+  .index ol {
+    gap: 28px 10px;
+  }
+}
+.index button {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border-bottom: 0;
+  color: inherit;
+}
+.index__thumb {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+}
+.index__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* a whole work is shown whole; a work seen only in detail fills its frame */
+  object-fit: contain;
+  opacity: 0.88;
+  transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.index__thumb.is-detail img {
+  object-fit: cover;
+}
+.index button:hover .index__thumb img,
+.index button:focus-visible .index__thumb img {
+  opacity: 1;
+  transform: scale(1.03);
+}
+.index__cap {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin-top: 14px;
+}
+.index__cap .meta {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.index button:hover .meta {
+  text-decoration: none;
+}
+@media (max-width: 480px) {
+  .index__cap {
+    display: block;
+    margin-top: 10px;
+  }
+  .index__cap b {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .index__cap .meta {
+    display: block;
+    font-size: 14px;
+  }
+  .index__cap .meta i {
+    display: block;
+    margin-top: 4px;
+  }
+}
+:root .index__cap .meta i,
+:root[data-lang='zh'] .index__cap .meta i {
+  font-size: 13px;
+}
