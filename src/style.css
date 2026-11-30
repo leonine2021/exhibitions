@@ -1065,13 +1065,10 @@ button {
   display: block;
   width: 100%;
   height: 100%;
-  /* a whole work is shown whole; a work seen only in detail fills its frame */
+  /* every work shown whole in its frame */
   object-fit: contain;
   opacity: 0.88;
   transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.index__thumb.is-detail img {
-  object-fit: cover;
 }
 .index button:hover .index__thumb img,
 .index button:focus-visible .index__thumb img {

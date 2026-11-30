@@ -322,8 +322,8 @@ document.querySelector('#app').innerHTML = `
       .map((id) => workById[id])
       .map(
         (w) => `<li><button type="button" data-goto="${w.id}">
-          <span class="index__thumb${detailOnly.has(w.id) ? ' is-detail' : ''}"><img src="${img(w.id, detailOnly.has(w.id) ? 'detail-thumb' : 'thumb')}" alt="" loading="lazy" decoding="async" /></span>
-          <span class="index__cap"><b>${no(w.id)}</b><span class="meta">${t(quoted(w.title))}${detailOnly.has(w.id) ? `<i>${t(site.detail)}</i>` : ''}</span></span>
+          <span class="index__thumb"><img src="${img(w.id, detailOnly.has(w.id) ? 'whole-thumb' : 'thumb')}" alt="" loading="lazy" decoding="async" /></span>
+          <span class="index__cap"><b>${no(w.id)}</b><span class="meta">${t(quoted(w.title))}</span></span>
         </button></li>`,
       )
       .join('')}</ol>
