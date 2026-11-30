@@ -15,7 +15,7 @@ import prepare_images as P
 REGION_ONLY = ["00", "03", "06", "08", "10", "13"]
 # extra turn (degrees counter-clockwise) so the whole work stands the way the artist's own
 # crop of it does (matched by template against crops/NN.jpg)
-TURN = {"06": 180, "08": -90, "10": 180}
+TURN = {"06": 180, "10": 180}  # 08 stays upright as scanned, by choice
 
 
 def printed(img):
